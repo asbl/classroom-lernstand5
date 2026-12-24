@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+node_modules/
+test-results/
+playwright-report/
+temp/
+.e2e-material/
+lernstand-app/dist/
+lernstand-app/public/beispielbrief.pdf
