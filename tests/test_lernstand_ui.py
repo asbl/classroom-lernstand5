@@ -99,7 +99,7 @@ def test_lernstand_im_browser(classroom, monkeypatch):
         group.locator('[name=verlauf]').check()
         daily.check()
         group.locator("button[type=submit]").click()
-        assert "90 Tage" in page.locator("dialog .ls-retention").inner_text()
+        assert "Einzelverlauf behalten" in page.locator("dialog .ls-retention").inner_text()
         assert "Tageswerte" in page.locator("dialog .ls-retention").inner_text()
         page.locator("dialog .ls-primary").click()
         page.locator("dialog[open]").wait_for(state="detached")

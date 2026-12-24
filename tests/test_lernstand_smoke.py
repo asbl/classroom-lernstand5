@@ -22,13 +22,13 @@ def test_lernstand_nur_fuer_angemeldete_lehrkraefte(classroom, monkeypatch):
     with TestClient(create_app(), base_url="https://testserver", follow_redirects=False) as client:
         assert client.get(url).status_code == 404
         monkeypatch.setenv("OM_LERNSTAND_APP", str(root))
-        assert url not in client.get("/classroom").text
+        assert url not in client.get("/classroom/diagnose").text
         for name in ("", *files):
             response = client.get(url + name)
             assert response.status_code == 303
             assert response.headers["location"] == "/classroom/login?ziel=lernstand"
         client.post("/classroom/login", data={"username": "admin", "password": ADMIN_PASSWORT})
-        assert url in client.get("/classroom").text
+        assert url in client.get("/classroom/diagnose").text
         page = client.get(url)
         assert page.status_code == 200
         assert 'href="/classroom"' in page.text and 'id="app"' in page.text

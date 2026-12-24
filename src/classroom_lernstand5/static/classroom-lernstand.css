@@ -1,13 +1,13 @@
+/* Farben, Schrift und Überschriften kommen aus classroom-katalog.css. */
 .ls {
-  --blue: #2057bc; --line: #dae2ec; --soft: #edf4ff; --sub: #516477;
-  color: #192e40; font-size: .94rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  --blue: #1857ae; --line: var(--linie); --soft: var(--panel); --sub: var(--muted);
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
 }
 .ls [hidden] { display: none !important }
 .ls :is(h1,h2,h3,p) { margin: 0 }
-.ls h1 { font-size: clamp(1.4rem,4vw,1.9rem); letter-spacing: -.04em }
-.ls h2 { font-size: 1.12rem; letter-spacing: -.02em }
-.ls p { color: var(--sub); margin-block: .4rem; font-size: .88rem }
-.ls a, .ls summary, .ls .ls-link { color: var(--blue); cursor: pointer; font-weight: 600; text-decoration: none }
+.ls h2 { font-size: 1.15rem }
+.ls p { color: var(--sub); margin-block: .4rem; font-size: .9rem }
+.ls a, .ls summary, .ls .ls-link { color: #174e97; cursor: pointer }
 .ls a:hover, .ls summary:hover { text-decoration: underline }
 .ls :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
 .ls :is(input,select,button,.ls-primary) {
@@ -16,8 +16,8 @@
 }
 .ls input[type=checkbox] { width: 18px; height: 18px; min-height: 0; flex: none; accent-color: var(--blue) }
 .ls :is(button,.ls-primary) { cursor: pointer; font-size: .87rem; font-weight: 620 }
-.ls .ls-primary, .wrap .ls a.ls-primary { background: #225bcc; border-color: transparent; color: white; display: inline-flex; align-items: center; justify-content: center }
-.ls .ls-primary:hover, .wrap .ls a.ls-primary:hover { background: #1549a8; text-decoration: none }
+.ls .ls-primary, .wrap .ls a.ls-primary { background: var(--blue); border-color: transparent; color: white; display: inline-flex; align-items: center; justify-content: center }
+.ls .ls-primary:hover, .wrap .ls a.ls-primary:hover { background: #164b99; text-decoration: none }
 .ls button:disabled { opacity: .48; cursor: default }
 .ls .ls-link { color: var(--blue); padding: .25rem 0; border: 0; min-height: 32px }
 .ls :is(.ls-row,nav,.ls-picker,.ls-legend,.ls-people) { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem }
@@ -33,7 +33,7 @@
 .ls .ls-note { background: var(--soft); border-color: #ccdcf5 }
 .ls-stats { display: grid; grid-template-columns: repeat(3,1fr); font-size: .8rem; color: var(--sub) }
 .ls-stats div + div { border-left: 1px solid var(--line); padding-left: 1rem }
-.ls-stats b { display: block; color: #192e40; font-size: 1.45rem; line-height: 1.4 }
+.ls-stats b { display: block; color: inherit; font-size: 1.45rem; line-height: 1.4 }
 .ls-stats div:nth-child(2) b,.ls-bar strong { color: #985106 }
 .ls .ls-legend { font-size: .8rem; color: var(--sub); margin: .9rem 0 }
 .ls-legend i { display: inline-block; width: 10px; height: 10px; margin-right: .3rem; border-radius: 3px }
@@ -61,11 +61,11 @@
 .ls-row .ls-picker { margin: 0 }
 .ls-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; margin: 1rem 0 }
 .ls-controls label { display: grid; gap: .3rem; color: var(--sub); font-size: .8rem }
-.ls-controls select { width: 100%; font-size: .95rem; font-weight: 600; color: #192e40 }
+.ls-controls select { width: 100%; font-size: .95rem; font-weight: 600; color: inherit }
 .ls fieldset { margin-top: .8rem }
 .ls legend { font-weight: 650; max-width: 100% }
 .ls-plan label { margin: 0; display: inline-flex; align-items: center; gap: .65rem; cursor: pointer; padding: .6rem; border: 1px solid var(--line); border-radius: .65rem; vertical-align: middle; max-width: 100% }
-.ls-plan label:has(:checked) { background: var(--soft); border-color: #aac3ed; color: #192e40 }
+.ls-plan label:has(:checked) { background: var(--soft); border-color: #aac3ed; color: inherit }
 .ls-people { margin-top: .5rem }
 .ls-plan .ls-exercise { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-block: .7rem }
 .ls-exercise label { flex: 1 1 16rem; min-width: 0 }

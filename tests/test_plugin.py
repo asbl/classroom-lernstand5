@@ -24,7 +24,7 @@ def test_package_data():
 
 def _seiten(client, gid):
     return {pfad: client.get(pfad, follow_redirects=False) for pfad in (
-        "/classroom", f"/classroom/gruppen/{gid}", "/classroom/plugins", "/classroom/ansichten")}
+        "/classroom", "/classroom/diagnose", f"/classroom/gruppen/{gid}", "/classroom/plugins", "/classroom/ansichten")}
 
 
 def test_plugin_laesst_sich_abschalten(classroom, monkeypatch):

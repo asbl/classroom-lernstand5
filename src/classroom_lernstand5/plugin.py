@@ -27,7 +27,12 @@ def _asset(name, media_type):
 
 def register(app, host) -> None:
     bereichskonten.BEREICHE["lernstand"] = ("Lernstandserhebung", "/classroom/lernstand/")
-    host.menue["lernstand"] = lambda: "/classroom/lernstand/" if build_verzeichnis() else ""
+    if hasattr(host, "diagnose"):   # Frontend mit der Seite „Diagnose & Förderung“
+        from . import diagnose
+        host.diagnose.append(diagnose.beitrag)
+        diagnose.registrieren(app)
+    else:
+        host.menue["lernstand"] = lambda: "/classroom/lernstand/" if build_verzeichnis() else ""
     host.gruppenlinks.append(("erhebungen", "Lernstand 5 Mathematik"))
     register_lernstand(app)
     erhebungen.registrieren(app)

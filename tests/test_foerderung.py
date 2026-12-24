@@ -5,6 +5,7 @@ import re
 from fastapi.testclient import TestClient
 
 from classroom_core.cleanup import cleanup_expired
+from classroom_core.lernstand5 import verlauf_bis
 from classroom_lernstand5.foerderung import PLAENE
 from classroom_frontend.main import create_app
 from test_support import classroom, _login
@@ -341,10 +342,11 @@ def test_foerderverlauf_nach_ablauf(classroom, monkeypatch):
         db.execute("INSERT INTO classroom_fortschritt VALUES(1,0,'erledigt','{}',?)", (tag(-4),))
         cleanup_expired(db)
         cleanup_expired(db)
-        assert not db.execute("SELECT id FROM classroom_auftraege").fetchall()
-        assert not db.execute("SELECT id FROM classroom_runden").fetchall()
+        assert db.execute("SELECT COUNT(*) FROM classroom_auftraege").fetchone() == (4,)   # Ergebnisse bleiben
         sql = "SELECT id,bis FROM classroom_lernstand5_verlauf ORDER BY id"
-        assert db.execute(sql).fetchall() == [(1, tag(89)), (2, tag(89))]
+        bis = verlauf_bis(tag(-1))   # auch der seit 91 Tagen beendete Auftrag bleibt
+        assert bis == verlauf_bis(tag(-91))
+        assert db.execute(sql).fetchall() == [(1, bis), (2, bis), (3, bis)]
         profil = BASIS + "?ansicht=verlauf&mitglied="
         assert "Abgeschlossene Förderaufträge" not in client.get(profil+"2").text
         assert "Nachtest erfassen" in client.get(profil+"1").text
@@ -352,7 +354,7 @@ def test_foerderverlauf_nach_ablauf(classroom, monkeypatch):
         assert not db.execute("SELECT * FROM classroom_lernstand5_tageswerte").fetchall()
         seite = client.get(BASIS).text
         assert "Igel" not in _liste(seite, "planung") and "Fuchs" in _liste(seite, "planung")
-        assert "Nachtests offen · 2" in _liste(seite, "nachtests")
+        assert "Nachtests offen · 3" in _liste(seite, "nachtests")
         assert "Aufträge mit offenen Übungen · 0" in seite
         assert "bereits ein Förderauftrag" in client.get(plan).text
         client.post(BASIS, data={"datum": tag(-8), **_werte(1, 4, 4, 3, 9, 10)})
@@ -364,9 +366,9 @@ def test_foerderverlauf_nach_ablauf(classroom, monkeypatch):
         assert client.post(profil+"1", data={"verlauf_loeschen": "1"}).status_code == 400
         assert client.post(profil+"1", data=delete).is_success
         assert db.execute("SELECT COUNT(*) FROM classroom_lernstand5").fetchone() == (3,)
-        cleanup_expired(db, tag(89))
-        assert db.execute(sql).fetchall() == [(2, tag(89))]
-        cleanup_expired(db, tag(90))
+        cleanup_expired(db, bis)
+        assert db.execute(sql).fetchall() == [(2, bis), (3, bis)]
+        cleanup_expired(db, (date.fromisoformat(bis) + timedelta(days=1)).isoformat())
         assert db.execute(sql).fetchall() == []
 
 
