@@ -13,7 +13,7 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from classroom_core.classroom_basis import ClassroomError, create_auftrag, expires_aus_tagen, position_url
-from classroom_core.lernstand5 import BEREICHE, VERLAUF_TAGE, stufen
+from classroom_core.lernstand5 import BEREICHE, stufen
 
 from classroom_frontend.classroom_katalog import _app_position, _appkatalog, _gelesen
 from classroom_frontend.classroom_konten import _cr_require
@@ -170,7 +170,7 @@ def _gruppenplan(webroot, gruppen, stand_pro_test):
 def _aktion(text):
     return (f'<input type="hidden" name="vorgang" value="{secrets.token_hex(16)}">'
             '<label><input type="checkbox" name="verlauf" value="ja"> '
-            f'Übungsstand im Einzelverlauf nach Auftragsende {VERLAUF_TAGE} Tage aufbewahren, längstens bis zum 31. Juli</label>'
+            'Übungsstand nach Auftragsende im Einzelverlauf behalten</label>'
             '<label class="ls-days"><input type="checkbox" name="tageswerte" value="ja"> '
             'Zusätzlich im Verlauf Tageswerte je Bereich aufbewahren '
             '(Runden, Versuche, richtig und selbstständig gelöst)</label>'

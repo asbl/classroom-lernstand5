@@ -8,3 +8,4 @@ def feste_schuljahresgrenze(request, monkeypatch):
     """Ältere Beispieldaten sollen nicht durch den Schuljahreswechsel verschwinden."""
     if "echtes_schuljahr" not in request.node.name:
         monkeypatch.setattr(lernstand5, "schuljahresbeginn", lambda heute: "2000-08-01")
+        monkeypatch.setattr(lernstand5, "loeschgrenze", lambda heute: "2000-08-01", raising=False)

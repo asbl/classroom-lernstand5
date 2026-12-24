@@ -100,7 +100,7 @@ def _eingabe(personen, form):
     return ('<h2>Erhebung eintragen</h2><p>Pro Kürzel alle fünf Punkte eintragen oder die Zeile '
             'leer lassen. Pro Tag ist ein Ergebnis je Person möglich. Gespeichert werden Datum und '
             'Punkte zur Mitglieds-ID. Beim Löschen des Mitglieds entfallen auch die Ergebnisse. '
-            'Ergebnisse bleiben nur für das laufende Schuljahr gespeichert und werden ab dem 1. August gelöscht.</p>'
+            'Ergebnisse werden 30 Tage nach Ende des folgenden Schuljahres gelöscht.</p>'
             '<p>Excel-Vorlage Lernstand21: Eine Zeile von C bis M kopieren und in ein Punktefeld '
             'des passenden Kürzels einfügen. Übernommen werden nur C, E, G, J und M.</p>'
             f'{import_dialog}<p role="status" id="einsetzen"></p>'
