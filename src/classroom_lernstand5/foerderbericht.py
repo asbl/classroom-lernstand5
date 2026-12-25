@@ -8,7 +8,6 @@ from fastapi.responses import HTMLResponse
 
 from classroom_core.classroom_basis import asset_version
 from classroom_core.lernstand5 import BEREICHE, stufen
-from classroom_frontend.classroom_konten import _cr_require
 from .foerderplaene import PLAENE
 from .foerdervergleich import abgeschlossen, foerderstand
 from .lernstand_ui import BEDARF
@@ -119,7 +118,7 @@ def registrieren(app):
     async def bericht(request: Request, gid: int, mid: int):
         if app.state.settings.product != "classroom" or not all(0 < i < 2**63 for i in (gid, mid)):
             return HTMLResponse("Nicht gefunden.", 404)
-        if denied := _cr_require(request, app):
+        if denied := app.state.erweiterung.lehrkraft(request):
             return denied
         with app.state.db as db:
             person = db.execute("""SELECT g.name,m.kuerzel FROM classroom_gruppen g

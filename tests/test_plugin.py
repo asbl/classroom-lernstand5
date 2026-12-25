@@ -1,4 +1,5 @@
 """Entry Point, Paketdaten und Abschalter des installierten Lernstand-Plugins."""
+import ast
 from importlib.metadata import entry_points
 from pathlib import Path
 
@@ -56,3 +57,18 @@ def test_plugin_laesst_sich_abschalten(classroom, monkeypatch):
             assert ("abgeschaltet" in seiten["/classroom/plugins"].text) != aktiv
             assert db.execute("SELECT 1 FROM classroom_views WHERE id=?", (vid,)).fetchone()
             assert client.post("/classroom/logout", follow_redirects=False).status_code == 303
+
+
+def test_frontend_imports_bleiben_hinter_der_plugin_api():
+    verstöße = []
+    for pfad in Path(plugin.__file__).parent.rglob("*.py"):
+        for knoten in ast.walk(ast.parse(pfad.read_text(encoding="utf-8"))):
+            if isinstance(knoten, ast.ImportFrom) and (knoten.module or "").startswith("classroom_frontend"):
+                if knoten.module != "classroom_frontend.plugin_api" or any(
+                        alias.name.startswith("_") for alias in knoten.names):
+                    verstöße.append(f"{pfad.name}:{knoten.lineno}")
+            elif isinstance(knoten, ast.Import):
+                for alias in knoten.names:
+                    if alias.name.startswith("classroom_frontend") and alias.name != "classroom_frontend.plugin_api":
+                        verstöße.append(f"{pfad.name}:{knoten.lineno}")
+    assert not verstöße

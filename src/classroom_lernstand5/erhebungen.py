@@ -12,7 +12,6 @@ from classroom_core.classroom_basis import asset_version
 from classroom_core import lernstand5
 from classroom_core.lernstand5 import BEREICHE, stufen
 
-from classroom_frontend.classroom_konten import _cr_require
 from .foerdervergleich import nachtest_zuordnen
 from .lernstand_ui import aktuelle, einzel, personenauswahl, seite, ueberblick
 from .lernstand import build_verzeichnis
@@ -120,7 +119,7 @@ def registrieren(app):
         """Aktueller Stand je Kürzel für die Förderhefte-App; nur für die eigene Gruppe."""
         if app.state.settings.product != "classroom" or not 0 < gid < 2**63:
             return JSONResponse({"detail": "Nicht gefunden."}, 404)
-        if denied := _cr_require(request, app):
+        if denied := app.state.erweiterung.lehrkraft(request):
             return denied
         db = app.state.db
         gruppe = db.execute("""SELECT name FROM classroom_gruppen WHERE id=? AND lehrer_id=?
@@ -137,7 +136,7 @@ def registrieren(app):
     async def erhebungen(request: Request, gid: int):
         if app.state.settings.product != "classroom" or not 0 < gid < 2**63:
             return HTMLResponse("Nicht gefunden.", 404)
-        if denied := _cr_require(request, app):
+        if denied := app.state.erweiterung.lehrkraft(request):
             return denied
         form = await request.form(max_files=0) if request.method == "POST" else None
         db = app.state.db

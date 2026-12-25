@@ -23,9 +23,9 @@ jobs:
       - name: Host, Kursintegration und Testabhängigkeiten installieren
         run: |
           python -m pip install pytest httpx pypdf \
-            'classroom-core @ https://github.com/asbl/classroom_core/archive/50df6a31a7c271967f8c593c3c98508f8b45f582.tar.gz' \
-            'classroom-frontend @ https://github.com/asbl/classroom_frontend/archive/74747e878df4c76bd791ca31c01496aeeebe29d7.tar.gz' \
-            'classroom-kursplanung @ https://github.com/asbl/classroom-kursplanung/archive/refs/heads/main.tar.gz'
+            'classroom-core @ https://github.com/asbl/classroom_core/archive/cf3c4faf4f48944c9de7025f9a1ccc47fd2c9f8b.tar.gz' \
+            'classroom-frontend @ https://github.com/asbl/classroom_frontend/archive/7ae473dddabcdf0e879aa46d5883978a6fc485b2.tar.gz' \
+            'classroom-kursplanung @ https://github.com/asbl/classroom-kursplanung/archive/82b0e961935644d34f7120ba3669689c3a6a5217.tar.gz'
           python -m pip install --no-deps .
           python -m pip check
       - uses: actions/setup-node@v4
