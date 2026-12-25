@@ -4,8 +4,6 @@ from pathlib import Path
 
 from fastapi.responses import FileResponse
 
-from classroom_frontend import bereichskonten
-
 from . import erhebungen
 from .lernstand import build_verzeichnis, register_lernstand
 
@@ -26,7 +24,7 @@ def _asset(name, media_type):
 
 
 def register(app, host) -> None:
-    bereichskonten.BEREICHE["lernstand"] = ("Lernstandserhebung", "/classroom/lernstand/")
+    host.registriere_bereich("lernstand", "Lernstandserhebung", "/classroom/lernstand/")
     if hasattr(host, "diagnose"):   # Frontend mit der Seite „Diagnose & Förderung“
         from . import diagnose
         host.diagnose.append(diagnose.beitrag)

@@ -8,8 +8,6 @@ from pathlib import Path
 from fastapi import Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 
-from classroom_frontend import bereichskonten
-
 from . import lernstand_material
 
 # Kein generischer Dateiserver. Insbesondere keine Quelltexte, Vorlagen aus
@@ -77,7 +75,7 @@ def register_lernstand(app) -> None:
         root = build_verzeichnis()
         if app.state.settings.product != "classroom" or root is None:
             return Response(status_code=404, headers=_HEADERS)
-        denied = bereichskonten.verlangen(request, app, "lernstand")
+        denied = app.state.erweiterung.bereich_verlangen(request, "lernstand")
         if denied is not None:
             return denied
 
@@ -85,7 +83,7 @@ def register_lernstand(app) -> None:
             # Die Vite-App rendert nur innerhalb von #app. Ihre relativen
             # URLs bleiben durch den abschließenden Schrägstrich erhalten.
             page = (root / "index.html").read_text(encoding="utf-8")
-            if bereichskonten.konto(request, app, "lernstand"):
+            if app.state.erweiterung.bereichskonto(request, "lernstand"):
                 back = ('<nav aria-label="Konto"><form method="post" action="/classroom/logout">'
                         '<button type="submit">Abmelden</button></form></nav>')
             else:

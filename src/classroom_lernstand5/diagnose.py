@@ -4,15 +4,14 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from classroom_core.lernstand5 import BEREICHE, schultag
-from classroom_frontend.classroom_konten import _cr_require
-from classroom_frontend.diagnose_seiten import stand
+from classroom_frontend.plugin_api import diagnose_stand
 
 from .lernstand import build_verzeichnis
 
 
 def uebernehmbar(db, gid):
     """[(mitglied, Datum, Punkte)] für vollständige Tests mit den Bereichen und Punktzahlen des Lernstands."""
-    spalten, werte = stand(db, gid)
+    spalten, werte = diagnose_stand(db, gid)
     tests = {}
     for (test, kid), (titel, _) in spalten.items():
         tests.setdefault(test, {})[titel] = kid
@@ -58,7 +57,7 @@ def registrieren(app):
     async def uebernehmen(request: Request, gid: int):
         if app.state.settings.product != "classroom" or not 0 < gid < 2**63:
             return HTMLResponse("Nicht gefunden.", 404)
-        if denied := _cr_require(request, app):
+        if denied := app.state.erweiterung.lehrkraft(request):
             return denied
         db = app.state.db
         with db:

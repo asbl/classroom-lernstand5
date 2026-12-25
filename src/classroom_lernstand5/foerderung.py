@@ -15,8 +15,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from classroom_core.classroom_basis import ClassroomError, create_auftrag, expires_aus_tagen, position_url
 from classroom_core.lernstand5 import BEREICHE, stufen
 
-from classroom_frontend.classroom_katalog import _app_position, _appkatalog, _gelesen
-from classroom_frontend.classroom_konten import _cr_require
+from classroom_frontend.plugin_api import app_position, appkatalog
 from .lernstand_ui import BEDARF, aktuelle, seite
 from .lernstand import build_verzeichnis, material
 from .foerderplaene import PLAENE
@@ -27,7 +26,7 @@ def _position(webroot, karten, referenz):
     app, modus, level = referenz.split("|")
     datei = app + ".html"
     try:
-        pos = _app_position(karten, ["app", datei, modus, level])
+        pos = app_position(karten, ["app", datei, modus, level])
         if urlsplit(pos["url"]).path != "apps/" + datei:
             return None
     except (ClassroomError, KeyError, TypeError, ValueError):
@@ -75,7 +74,7 @@ def _bereich(webroot, karten, blaetter, index, stufe, ident, zusatz="", vergeben
 
 
 def _vorschlag(webroot, punkte, ident, vergeben):
-    karten = _appkatalog(webroot)
+    karten = appkatalog(webroot)
     blaetter = _blaetter()
     auswahl, teile = {}, []
     for index, stufe in enumerate(stufen(punkte)):
@@ -116,7 +115,7 @@ def _einteilung(db, gid):
 
 
 def _gruppenplan(webroot, gruppen, stand_pro_test):
-    karten, blaetter = _appkatalog(webroot), _blaetter()
+    karten, blaetter = appkatalog(webroot), _blaetter()
     plaene, teile = {}, []
     if gruppen:
         teile.append('<div id="ls-filter" class="ls-controls" hidden>'
@@ -190,7 +189,7 @@ def registrieren(app):
         settings = app.state.settings
         if settings.product != "classroom" or not 0 < gid < 2**63:
             return HTMLResponse("Nicht gefunden.", 404)
-        if denied := _cr_require(request, app):
+        if denied := app.state.erweiterung.lehrkraft(request):
             return denied
         form = await request.form(max_files=0) if request.method == "POST" else None
         db, owner = app.state.db, request.state.lehrer_id
@@ -238,7 +237,7 @@ def registrieren(app):
         settings = app.state.settings
         if settings.product != "classroom" or not all(0 < i < 2**63 for i in (gid, ident)):
             return HTMLResponse("Nicht gefunden.", 404)
-        if denied := _cr_require(request, app):
+        if denied := app.state.erweiterung.lehrkraft(request):
             return denied
         form = await request.form(max_files=0) if request.method == "POST" else None
         db, owner = app.state.db, request.state.lehrer_id

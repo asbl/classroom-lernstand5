@@ -3,13 +3,10 @@
 from datetime import date
 from html import escape
 
-from fastapi.responses import HTMLResponse
-
 from classroom_core.classroom_basis import asset_version
 from classroom_core.lernstand5 import BEREICHE, stufen
-from classroom_frontend.classroom_konten import _cr_page
+from classroom_frontend.plugin_api import cockpit_aufgaben, cockpit_fortschritt
 from .foerdervergleich import abgedeckt, abgeschlossen, foerderstand
-from classroom_frontend.cockpit import aufgaben, fortschritt
 
 BEDARF = {"Lücken", "1a", "1b", "1"}
 
@@ -38,8 +35,8 @@ def seite(request, app, gid, gruppe, aktiv, body, status=200):
       </dialog>
     </section>"""
     # Formulare benötigen auch in Browsern ohne Sec-Fetch-Site eine prüfbare eigene Herkunft.
-    return HTMLResponse(_cr_page("Lernstand 5", inhalt, request, app), status_code=status,
-                        headers={"Referrer-Policy": "same-origin"})
+    return app.state.erweiterung.seite(request, "Lernstand 5", inhalt, status=status,
+                                       headers={"Referrer-Policy": "same-origin"})
 
 
 def aktuelle(db, gid):
@@ -393,13 +390,13 @@ def einzel(db, gid, personen, mid, fokus=None):
     foerderung = foerderstand(db, gid, mid)
     body.append(_foerderliste(gid, foerderung, einzeln=True))
     body.append(_historie(db, gid, mid, fokus))
-    jobs = [a for a in aufgaben(db, gid, mid)[mid] if a["portal"] and a["ende"] >= date.today().isoformat()
+    jobs = [a for a in cockpit_aufgaben(db, gid, mid)[mid] if a["portal"] and a["ende"] >= date.today().isoformat()
             and a["id"] not in foerderung]
     if jobs:
         body.append('<details class="ls-card"><summary>Weitere aktive Portalaufträge</summary>')
         for job in jobs:
             body.append(f'<p><a href="/classroom/auftraege/{job["id"]}">{escape(job["titel"])}</a>'
-                        f' · {escape(fortschritt(job))}</p>')
+                        f' · {escape(cockpit_fortschritt(job))}</p>')
         body.append('</details>')
     elif not foerderung:
         body.append('<p>Keine aktiven Aufträge.</p>')
