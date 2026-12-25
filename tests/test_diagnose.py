@@ -29,7 +29,7 @@ def test_digitaler_test_als_erhebung(classroom):  # noqa: F811
                            (pos, "diagnose", "2026-12-02T09:00:00+00:00",
                             json.dumps({"bearbeitet": maximum, "geloest": maximum - 1})))
         seite = client.get("/classroom/diagnose").text
-        assert "Lernstand 5 Mathematik" in seite and "1 neue Ergebnisse" in seite
+        assert "Lernstand 5 Mathematik" in seite and "Geeignet zu Beginn von Klasse 5" in seite and "1 neue Ergebnisse" in seite
         client.post("/classroom/gruppen/1/erhebungen/uebernehmen")
         assert [tuple(r) for r in db.execute("SELECT datum,subtraktion,zahlen FROM classroom_lernstand5")] == [
             ("2026-12-02", 3, 13)]
