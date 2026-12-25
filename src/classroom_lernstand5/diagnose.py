@@ -49,6 +49,8 @@ def beitrag(db, gid):
         gruppe = f"?gruppe={gid}" if gid is not None else ""
         links.append(f'<a href="/classroom/lernstand/{gruppe}">Förderhefte drucken</a>')
     karte = ('<section><h3>Lernstand 5 Mathematik</h3><p class="kmeta">5 Bereiche</p>'
+             '<p>Geeignet zu Beginn von Klasse 5, um Förderbedarf bei Rechenarten, Operations- und Zahlverständnis '
+             'zu erkennen.</p>'
              f'<div class="werkzeuge">{"".join(links)}</div></section>') if links else ""
     return karte, abschnitt
 
